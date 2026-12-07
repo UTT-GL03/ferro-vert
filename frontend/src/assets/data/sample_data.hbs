@@ -1,7 +1,7 @@
 {{#*inline "ticket"}}
 {{#with (date '2026-11-07' '2028-11-07' 'YYYY-MM-DD') as |travelDate|}}
 {
-"id": {{../id}},
+"id": "{{../id}}",
 "trainStationDeparture": "{{../trainStationDeparture}}",
 "trainStationArrival": "{{../trainStationArrival}}",
 "trainType": "{{random 'TGV' 'TER' 'Intercités' 'Eurostar' 'ICE'}}",
@@ -14,7 +14,7 @@
 {{/with}}
 {{/inline}}
 {
-"tickets": [
+"docs": [
 {{#repeat 20}}
 {{> ticket id=(add (step 5) 1)
 trainStationDeparture='Paris Gare de Lyon' trainStationArrival='Lyon Part-Dieu'

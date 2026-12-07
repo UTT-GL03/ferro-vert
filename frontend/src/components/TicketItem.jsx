@@ -15,7 +15,7 @@ export default function TicketItem({ ticket }) {
       <p>Arrivée: {dayjs(ticket.scheduleArrival).format('DD/MM/YYYY HH:mm')}</p>
       <p>Prix: {ticket.price} €</p>
       <p>Durée: {ticket.duration} heures</p>
-      <Link to={`/ticket/${ticket.id}`}>Voir le ticket</Link>
+      <Link to={`/ticket/${ticket._id}`}>Voir le ticket</Link>
     </div>
   )
 }

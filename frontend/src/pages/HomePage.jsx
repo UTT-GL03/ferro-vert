@@ -2,22 +2,35 @@ import { useState, useEffect } from 'react'
 import TicketItem from '../components/TicketItem'
 
 export default function HomePage() {
-  const [tickets, setTickets] = useState([])
+    const [tickets, setTickets] = useState([])
 
-  useEffect(() => {
-    fetch('/sample_data.json')
-      .then(response => response.json())
-      .then(data => setTickets(data))
-      .catch(error => console.error('Erreur lors de la récupération des billets :', error))
-  }, [])
+    useEffect(() => {
+        async function fetchTickets() {
+            const url = "/sample_data.json"
 
-  return (
-    <main>
-      <ul className="tickets">
-        {tickets.tickets && tickets.tickets.map((ticket, index) => (
-          <TicketItem key={index} ticket={ticket} />
-        ))}
-      </ul>
-    </main>
-  )
+            try {
+                const reponse = await fetch(url);
+                if (!reponse.ok) {
+                    throw new Error(`Statut de réponse : ${reponse.status}`);
+                }
+
+                const resultat = await reponse.json();
+                setTickets(resultat.docs);
+            } catch (erreur) {
+                console.error(erreur.message);
+            }
+        }
+
+        fetchTickets()
+    }, [])
+
+    return (
+        <main>
+            <ul className="tickets">
+                {tickets && tickets.map((ticket, index) => (
+                    <TicketItem key={index} ticket={ticket} />
+                ))}
+            </ul>
+        </main>
+    )
 }
