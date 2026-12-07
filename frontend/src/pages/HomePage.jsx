@@ -6,7 +6,7 @@ export default function HomePage() {
 
     useEffect(() => {
         async function fetchTickets() {
-            const url = "/sample_data.json"
+            const url = `http://localhost:5984/ferrovert-db/_all_docs?include_docs=true`
 
             try {
                 const reponse = await fetch(url);
@@ -15,7 +15,7 @@ export default function HomePage() {
                 }
 
                 const resultat = await reponse.json();
-                setTickets(resultat.docs);
+                setTickets(resultat.rows);
             } catch (erreur) {
                 console.error(erreur.message);
             }
@@ -28,7 +28,7 @@ export default function HomePage() {
         <main>
             <ul className="tickets">
                 {tickets && tickets.map((ticket, index) => (
-                    <TicketItem key={index} ticket={ticket} />
+                    <TicketItem key={index} ticket={ticket.doc} />
                 ))}
             </ul>
         </main>

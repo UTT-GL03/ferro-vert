@@ -7,7 +7,7 @@ export default function TicketPage() {
 
     useEffect(() => {
         async function fetchTicket() {
-            const url = "/sample_data.json"
+            const url = `http://localhost:5984/ferrovert-db/${id}`
 
             try {
                 const reponse = await fetch(url);
@@ -16,8 +16,8 @@ export default function TicketPage() {
                 }
 
                 const resultat = await reponse.json();
+                const foundTicket = resultat
 
-                const foundTicket = resultat.docs.find(t => t._id === parseInt(id))
                 if (!foundTicket) {
                     console.error('Billet non trouvé');
                     return;
@@ -38,7 +38,7 @@ export default function TicketPage() {
                     <p>Chargement du billet...</p>
                 ) : (
                     <>
-                        <h1>Billet n°{ticket.id}</h1>
+                        <h1>Billet n°{ticket._id}</h1>
                         <article>
                             <h2>{ticket.trainStationDeparture} → {ticket.trainStationArrival}</h2>
                             <p>Type de train : {ticket.trainType}</p>
