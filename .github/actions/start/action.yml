@@ -11,6 +11,8 @@ runs:
         path: frontend/dist
     - name: Start containers
       run: |
+        export COUCHDB_USER="ferro-vert"
+        export COUCHDB_PASSWORD="jadorelestr1"
         docker compose up --detach
       shell: bash
     - name: Wait for frontend
