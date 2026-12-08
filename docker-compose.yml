@@ -1,6 +1,7 @@
 services:
 
   static_hosting:
+    container_name: ferro-vert-static-hosting
     image: nginx
     volumes:
       - ./frontend/dist:/usr/share/nginx/html:ro

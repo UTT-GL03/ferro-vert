@@ -6,4 +6,4 @@ scenarios:
   - name: Consulter un billet
     path: ./scenarios/check-ticket.js
 containers:
-  - gl03_ferro-vert-static_hosting-1
+  - ferro-vert-static-hosting
