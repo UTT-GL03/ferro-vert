@@ -7,3 +7,4 @@ scenarios:
     path: ./scenarios/check-ticket.js
 containers:
   - ferro-vert-static-hosting
+  - ferro-vert-backend

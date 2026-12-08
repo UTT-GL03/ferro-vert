@@ -10,6 +10,7 @@ services:
       - 80:80
 
   backend:
+    container_name: ferro-vert-backend
     image: couchdb:3
     ports:
       - 5984:5984
