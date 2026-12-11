@@ -283,3 +283,74 @@ On pourrait s'étonner que la baisse de l'EcoIndex soit beaucoup plus forte pour
 Ceci s'explique par le fait que l'EcoIndex vise à évaluer un impact global, incluant une part de la fabrication et de la fin de vie des terminaux, et que cette part augmente avec le nombre d'éléments de la page.
 Pour évaluer plus précisément l'impact de la consultation elle-même nous utiliserons un autre outil de mesure : GreenFrame.
 A l'avenir, nous allons également rajouter une pagination des billets de train, car pour l'instant nous en affichons beaucoup plus que nécessaire.
+
+### Mesure de la consommation énergétique liée à la consultation
+Le logiciel GreenFrame est capable d'estimer, pour les différents composants de l'architecture, la consommation énergétique :
+
+- du CPU (à partir du temps de calcul),
+- de la mémoire vive (à partir de la taille des données mémorisées),
+- du disque (à partir de la taille des données lues et écrites),
+- du réseau (à partir de la taille des données reçues et envoyées),
+- pour le navigateur uniquement, de l'écran (à partir du temps d'exécution du scénario).
+
+ (a) | cpu(Wh) | mem (Wh) | disk (Wh) | network (Wh) | screen (Wh) | total (Wh) | 
+| Navigateur | 0.0035 | 0.000073 | 0 | 0.0023 | 0.092 │ 0.098│
+| Serveur Web │ 0.0000045 │ 0.0000043 │ 0.0     │ 0.0020     │ 0.0       │ 0.0020   │
+
+----------------
+
+| (b) | cpu(Wh) | mem (Wh) | disk (Wh) | network (Wh) | screen (Wh) | total (Wh)
+| Navigateur │ '0.0068'   │ '0.000063'  │ '0.0'     │ '0.054'     │ '0.068'     │ '0.071'    │ 
+| Serveur Web │ '0.000056' │ '0.000022' │ '0.0'     │ '0.054'     │ '0.0'       │ '0.0020'   │
+
+__Tab.7__: Estimation de la consommation énergétique de la consultation des titres du journal (premier tableau) et d'un article (second tableau).
+
+### TODO : l'analyse de l'estimation de la consommation énergétique
+Les résultats (cf. Tab.7) indiquent que la consommation due à la consultation de l'index (avec ses centaines de ticket) est équivalente à celle d'un article (car dans la même échelle d'impact). 
+Autrement dit, l'affichage en lui même de ces données en grand nombre est négligeable par rapport à la transmission de ces données sur le réseau.
+Par contre, l'affichage de ces données a bien un impact indirect : en augmentant le temps de lecture, il a un effet déterminant sur le temps d'éclairage de l'écran. De fait, les trois éléments ayant le plus d'impact (à peu près à égalité, le reste étant négligeable), sont ici :
+
+- l'écran du client
+- le réseau du client
+- le réseau du serveur
+
+### Impact de l'introduction d'une base de données
+
+Afin de réduire l'impact énérgétique du réseau, nous stockons désormais les données de l'application (`v2.0.0`) dans une base de données (*CouchDB*).
+Cette évolution nous permet, lors de l'affichage d'un article, de charger un seul article plutôt que 3000.
+
+|                    | cpu (s)    | screen (s) | mem (B) | disk (B) | network (B) |
+| Navigateur | <add>0.284</add> | 23.6 |  1.45e+8 | 0 | <del></del><br/><add>4.42e+5</add>
+| Serveur Web | <add>0.000256</add> | 0 | 6.19e+6  | 0 | <del></del><br/><add>3.86e+5</add>
+| Base de données | <del></del><br/><add>0.0627</add> | 0 | <del>0</del><br/><add>9.38e+7</add> | 0 | <del></del><br/><add>5.57e+4</add>
+
+__Tab.8__: Effet sur l'utilisation des ressources de l'introduction d'une base de données dans l'application, lors de la consultation d'un article.
+
+### TODO : Analyse des résultats
+Cette amélioration (cf. Tab.8) est assez spectaculaire avec notamment (pour les valeurs significatives) : 
+
+- une réduction de ...% de la quantité de données chargées par le client,
+- une réduction de ...% de la charge du CPU sur le client,
+- une réduction de ...% de la mémoire vive utilisée par le client,
+- une utilisation ....% des ressources par la base de données négligeable excepté une consommation très importante de mémoire vive (... fois la quantité nécessaire pour le serveur Web).
+
+ (a)              | cpu (Wh)   | mem (Wh)   | disk (Wh) | network (Wh)       | screen (Wh) | total (Wh)   |
+| --------------- | ---------- | ---------- | --------- | ------------------ | ----------- | ------------ | 
+| Navigateur      │ '0.0035'    │ '0.000073'  │ '0.0'     │ '0.0023'     │ '0.092'     │ '0.098'    │
+| Serveur Web     │ '0.0000045' │ '0.0000043' │ '0.0'     │ '0.0020'     │ '0.0'       │ '0.0020'   │
+| Base de données │ '0.0011'    │ '0.000066'  │ '0.0'     │ '0.00029'    │ '0.0'       │ '0.0014'   │
+
+| (b)             | cpu (Wh)   | mem (Wh)   | disk (Wh) | network (Wh)       | screen (Wh)        | total (Wh) |
+| --------------- | ---------- | ---------- | --------- | ------------------ | ------------------ | ---------- | 
+| Navigateur      │ '0.00075'   │ '0.000042'  │ '0.0'     │ '0.0020'     │ '0.068'     │ '0.071'    │
+| Serveur Web     │ '0.0000040' │ '0.0000032' │ '0.0'     │ '0.0020'     │ '0.0'       │ '0.0020'   │
+| Base de données │ '0.00074'   │ '0.000048'  │ '0.0'     │ '0.0000061'  │ '0.0'       │ '0.00079'  │
+
+__Tab.9__: Effet sur la consommation énergétique de l'introduction d'une base de données dans l'application, lors de la consultation des billets disponibles (premier tableau) et d'un billet (second tableau).
+
+###TODO : adapter analyse à nos résultats
+Pour la consultation d'un article, cette forte diminution de l'utilisation des ressources se traduit par une consommation énérgétique estimée (cf. Tab.9b) quasiment minimale puisqu'à peine supérieure à celle de l'écran.
+
+Concernant la consultation des titres (cf. Tab.9a), par contre, l'ajout de la base de données a eu pour seul effet notable de remplacer la consommation du réseau du serveur Web par celle du réseau de la base de données.
+Pour réduire cette consommation, nous devons maintenant réduire drastiquement la quantité de données chargées par la page des titres du journal.
+
