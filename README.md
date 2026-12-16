@@ -347,12 +347,16 @@ Cette amélioration (cf. Tab.8) est assez spectaculaire avec notamment (pour les
 
 __Tab.9__: Effet sur la consommation énergétique de l'introduction d'une base de données dans l'application, lors de la consultation des billets disponibles (premier tableau) et d'un billet (second tableau).
 
-### TODO : adapter analyse à nos résultats
-Pour la consultation d'un billet, cette forte diminution de l'utilisation des ressources se traduit par une consommation énérgétique estimée (cf. Tab.9b) quasiment minimale puisqu'à peine supérieure à celle de l'écran.
+Pour la consultation d'un billet, cette forte diminution de l'utilisation des ressources se traduit par une consommation énergétique estimée (cf. Tab.9b) quasiment minimale puisqu'à peine supérieure à celle de l'écran (0.068 Wh pour l'écran et 0.071 Wh au total).
 
 Concernant la consultation des titres (cf. Tab.9a), par contre, l'ajout de la base de données a eu pour seul effet notable de remplacer la consommation du réseau du serveur Web par celle du réseau de la base de données.
 Pour réduire cette consommation, nous devons maintenant réduire drastiquement la quantité de données chargées par la page des billets. C'est donc la prochaine action que nous allons prendre.
 
+### Stratégie de limitation du nombre d'éléments affichés
+Lorsque l'utilisateur choisit la date du départ, il choisit aussi l'heure de départ (par tranches de 2 heures afin qu'il y ait moins de choix).
+Le but est que l'utilisateur n'ait besoin de cliquer sur 'Trajets suivants' afin de trouver un trajet qui lui correspond. Afin d'atteindre cela, nous allons trier par ordre croissant d'heures de départ les trajets affichés, et en afficher entre 10 et 20. Pour décider du nombre de trajets à afficher, nous allons prendre en compte notre propre expérience avec des sites de ventes de billets de train en ligne (comme la SNCF et la RENFE).
+Nous avons donc choisi d'en afficher 15.
+Le tri choisi nécessite d'indexer préalablement les billets en fonction de leur date et heure de départ.
 
 
 
